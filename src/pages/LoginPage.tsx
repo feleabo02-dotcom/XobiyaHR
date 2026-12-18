@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext';
 import { Target } from 'lucide-react';
 
 export default function LoginPage() {
   const { login, register } = useAuth();
+  const navigate = useNavigate();
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -21,6 +23,25 @@ export default function LoginPage() {
       } else {
         await login(email, password);
       }
+      navigate('/dashboard');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Authentication failed');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleBypassLogin = async () => {
+    const demoEmail = 'admin@xobiya.com';
+    const demoPassword = 'admin123';
+    setIsRegister(false);
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    setError('');
+    setBusy(true);
+    try {
+      await login(demoEmail, demoPassword);
+      navigate('/dashboard');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed');
     } finally {
@@ -36,8 +57,8 @@ export default function LoginPage() {
             <Target size={32} />
           </div>
         </div>
-        <h1 className="text-4xl font-bold tracking-tight text-neutral-900 font-sans">xobiya HR</h1>
-        <p className="text-neutral-500 font-sans">Enterprise Resource Planning & Human Capital Management</p>
+        <h1 className="text-4xl font-bold tracking-tight text-neutral-900 font-sans">XobiyaERP</h1>
+        <p className="text-neutral-500 font-sans">Sign in to your workspace</p>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4 text-left">
           {isRegister && (
@@ -87,6 +108,17 @@ export default function LoginPage() {
           >
             {busy ? 'Processing...' : isRegister ? 'Create Account' : 'Sign in'}
           </button>
+
+          {!isRegister && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={handleBypassLogin}
+              className="btn-secondary w-full flex items-center justify-center gap-2"
+            >
+              Bypass Login (Autofill Demo)
+            </button>
+          )}
         </form>
 
         <button
