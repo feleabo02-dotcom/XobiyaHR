@@ -1,1 +1,0 @@
-"""Xobiya ERP - Backend Application Package."""
