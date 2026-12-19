@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { api } from '../lib/api';
 import { formatDate, formatCurrency, cn } from '../lib/utils';
-import { Plus, Search, DollarSign, CheckCircle, XCircle } from 'lucide-react';
+import { Plus, Search, CheckCircle, XCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 
 interface Requisition {
@@ -117,7 +117,7 @@ export default function Requisitions() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" size={16} />
             <input 
               type="text" 
-              placeholder="Search by position, department, or requester..." 
+              aria-label="Search requisitions" placeholder="Search by position, department, or requester..." 
               className="input-swiss pl-10"
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
@@ -165,6 +165,7 @@ export default function Requisitions() {
                     <div className="flex items-center justify-end gap-1">
                       <button
                         onClick={() => updateStatus(r.id, 'closed')}
+                        aria-label={`Approve requisition ${r.id}`}
                         className="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded transition-colors"
                         title="Approve"
                       >
@@ -172,6 +173,7 @@ export default function Requisitions() {
                       </button>
                       <button
                         onClick={() => updateStatus(r.id, 'cancelled')}
+                        aria-label={`Cancel requisition ${r.id}`}
                         className="p-1.5 text-red-500 hover:bg-red-50 rounded transition-colors"
                         title="Cancel"
                       >
@@ -191,14 +193,14 @@ export default function Requisitions() {
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white w-full max-w-lg border border-neutral-200">
             <div className="p-6 border-b border-neutral-100 flex items-center justify-between">
               <h3 className="text-lg font-bold">New Requisition</h3>
-              <button onClick={() => setShowModal(false)} className="text-neutral-400 hover:text-neutral-900">
+              <button onClick={() => setShowModal(false)} aria-label="Close requisition modal" className="text-neutral-400 hover:text-neutral-900">
                 <Plus className="rotate-45" size={24} />
               </button>
             </div>
             <form onSubmit={createRequisition} className="p-6 space-y-4">
               <div>
                 <label className="label-swiss">Position</label>
-                <select name="positionId" className="input-swiss" required>
+                <select aria-label="Position" name="positionId" className="input-swiss" required>
                   <option value="">Select position...</option>
                   {positions.filter(p => p.status === 'vacant').map(p => (
                     <option key={p.id} value={p.id}>{p.title}</option>
@@ -207,11 +209,11 @@ export default function Requisitions() {
               </div>
               <div>
                 <label className="label-swiss">Budgeted Salary</label>
-                <input type="number" name="budgetedSalary" step="0.01" className="input-swiss" placeholder="85000.00" />
+                <input aria-label="Budgeted Salary" type="number" name="budgetedSalary" step="0.01" className="input-swiss" placeholder="85000.00" />
               </div>
               <div>
                 <label className="label-swiss">Notes</label>
-                <textarea name="notes" className="input-swiss min-h-[80px]" placeholder="Justification details..." />
+                <textarea aria-label="Notes" name="notes" className="input-swiss min-h-[80px]" placeholder="Justification details..." />
               </div>
               <div className="flex justify-end gap-3 pt-4 border-t border-neutral-100">
                 <button type="button" onClick={() => setShowModal(false)} className="btn-secondary">Cancel</button>

@@ -1,11 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { api } from '../lib/api';
 import { formatDate, cn } from '../lib/utils';
-import { 
-  Calendar, 
-  Clock, 
-  CheckCircle2, 
-  XCircle, 
+import {
+  Calendar,
   Plus,
   AlertCircle
 } from 'lucide-react';
@@ -179,14 +176,14 @@ export default function Absences() {
           >
             <div className="p-6 border-b border-neutral-100 flex items-center justify-between">
               <h3 className="text-lg font-bold tracking-tight">Request Absence</h3>
-              <button onClick={() => setShowRequestModal(false)} className="text-neutral-400 hover:text-neutral-900">
+              <button onClick={() => setShowRequestModal(false)} aria-label="Close request absence modal" className="text-neutral-400 hover:text-neutral-900">
                 <Plus className="rotate-45" size={24} />
               </button>
             </div>
             <form onSubmit={requestLeave} className="p-6 space-y-4">
               <div>
                 <label className="label-swiss">Leave Type</label>
-                <select name="type" className="input-swiss" required>
+                <select aria-label="Leave Type" name="type" className="input-swiss" required>
                   {ABSENCE_TYPES.map(t => (
                     <option key={t} value={t}>{t.charAt(0).toUpperCase() + t.slice(1)}</option>
                   ))}
@@ -195,16 +192,16 @@ export default function Absences() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="label-swiss">Start Date</label>
-                  <input type="date" name="startDate" className="input-swiss" required />
+                  <input aria-label="Start Date" type="date" name="startDate" className="input-swiss" required />
                 </div>
                 <div>
                   <label className="label-swiss">End Date</label>
-                  <input type="date" name="endDate" className="input-swiss" required />
+                  <input aria-label="End Date" type="date" name="endDate" className="input-swiss" required />
                 </div>
               </div>
               <div>
                 <label className="label-swiss">Reason (Optional)</label>
-                <textarea 
+                <textarea aria-label="Reason (Optional)" 
                   name="reason" 
                   className="input-swiss min-h-[100px] py-3 text-sm" 
                   placeholder="Supporting details for your request..."

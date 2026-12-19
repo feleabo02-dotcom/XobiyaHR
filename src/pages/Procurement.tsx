@@ -305,6 +305,7 @@ export default function Procurement() {
                       <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => runAction(() => api.approvePurchaseRequest(req.id))}
+                          aria-label={`Approve purchase request ${req.id}`}
                           className="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded"
                           title="Approve"
                         >
@@ -312,6 +313,7 @@ export default function Procurement() {
                         </button>
                         <button
                           onClick={() => runAction(() => api.rejectPurchaseRequest(req.id))}
+                          aria-label={`Reject purchase request ${req.id}`}
                           className="p-1.5 text-rose-600 hover:bg-rose-50 rounded"
                           title="Reject"
                         >
@@ -424,7 +426,7 @@ export default function Procurement() {
                 <h3 className="text-lg font-bold">Receive Purchase Order</h3>
                 <p className="text-xs text-slate-500">Capture delivered quantities before closing the order.</p>
               </div>
-              <button onClick={closeReceiveModal} className="text-neutral-400 hover:text-neutral-900">
+              <button onClick={closeReceiveModal} aria-label="Close receive order modal" className="text-neutral-400 hover:text-neutral-900">
                 <Plus className="rotate-45" size={24} />
               </button>
             </div>
@@ -432,7 +434,7 @@ export default function Procurement() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="label-swiss">Warehouse</label>
-                  <select
+                  <select aria-label="Warehouse"
                     name="warehouseId"
                     className="input-swiss"
                     value={selectedWarehouse}
@@ -520,18 +522,18 @@ export default function Procurement() {
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="bg-white w-full max-w-lg border border-neutral-200">
             <div className="p-6 border-b border-neutral-100 flex items-center justify-between">
               <h3 className="text-lg font-bold">New Purchase Request</h3>
-              <button onClick={() => setShowRequestModal(false)} className="text-neutral-400 hover:text-neutral-900">
+              <button onClick={() => setShowRequestModal(false)} aria-label="Close purchase request modal" className="text-neutral-400 hover:text-neutral-900">
                 <Plus className="rotate-45" size={24} />
               </button>
             </div>
             <form onSubmit={createRequest} className="p-6 space-y-4">
               <div>
                 <label className="label-swiss">Reason</label>
-                <input name="reason" className="input-swiss" placeholder="Office equipment refresh" />
+                <input aria-label="Reason" name="reason" className="input-swiss" placeholder="Office equipment refresh" />
               </div>
               <div>
                 <label className="label-swiss">Product</label>
-                <select name="productId" className="input-swiss">
+                <select aria-label="Product" name="productId" className="input-swiss">
                   <option value="">Select product...</option>
                   {products.map((product) => (
                     <option key={product.id} value={product.id}>{product.name}</option>
@@ -540,7 +542,7 @@ export default function Procurement() {
               </div>
               <div>
                 <label className="label-swiss">Quantity</label>
-                <input name="quantity" type="number" min="0" step="1" className="input-swiss" placeholder="1" />
+                <input aria-label="Quantity" name="quantity" type="number" min="0" step="1" className="input-swiss" placeholder="1" />
               </div>
               <div className="flex justify-end gap-3 pt-4 border-t border-neutral-100">
                 <button type="button" onClick={() => setShowRequestModal(false)} className="btn-secondary">Cancel</button>
@@ -556,14 +558,14 @@ export default function Procurement() {
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="bg-white w-full max-w-lg border border-neutral-200">
             <div className="p-6 border-b border-neutral-100 flex items-center justify-between">
               <h3 className="text-lg font-bold">New Purchase Order</h3>
-              <button onClick={() => setShowOrderModal(false)} className="text-neutral-400 hover:text-neutral-900">
+              <button onClick={() => setShowOrderModal(false)} aria-label="Close purchase order modal" className="text-neutral-400 hover:text-neutral-900">
                 <Plus className="rotate-45" size={24} />
               </button>
             </div>
             <form onSubmit={createOrder} className="p-6 space-y-4">
               <div>
                 <label className="label-swiss">Supplier</label>
-                <select name="supplierId" className="input-swiss" required>
+                <select aria-label="Supplier" name="supplierId" className="input-swiss" required>
                   <option value="">Select supplier...</option>
                   {suppliers.map((supplier) => (
                     <option key={supplier.id} value={supplier.id}>{supplier.name}</option>
@@ -572,11 +574,11 @@ export default function Procurement() {
               </div>
               <div>
                 <label className="label-swiss">Currency</label>
-                <input name="currency" className="input-swiss" placeholder="USD" />
+                <input aria-label="Currency" name="currency" className="input-swiss" placeholder="USD" />
               </div>
               <div>
                 <label className="label-swiss">Product</label>
-                <select name="productId" className="input-swiss">
+                <select aria-label="Product" name="productId" className="input-swiss">
                   <option value="">Select product...</option>
                   {products.map((product) => (
                     <option key={product.id} value={product.id}>{product.name}</option>
@@ -586,11 +588,11 @@ export default function Procurement() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="label-swiss">Quantity</label>
-                  <input name="quantity" type="number" min="0" step="1" className="input-swiss" placeholder="1" />
+                  <input aria-label="Quantity" name="quantity" type="number" min="0" step="1" className="input-swiss" placeholder="1" />
                 </div>
                 <div>
                   <label className="label-swiss">Unit Price</label>
-                  <input name="unitPrice" type="number" min="0" step="0.01" className="input-swiss" placeholder="0.00" />
+                  <input aria-label="Unit Price" name="unitPrice" type="number" min="0" step="0.01" className="input-swiss" placeholder="0.00" />
                 </div>
               </div>
               <div className="flex justify-end gap-3 pt-4 border-t border-neutral-100">

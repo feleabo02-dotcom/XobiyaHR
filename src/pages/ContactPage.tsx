@@ -101,7 +101,7 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="contact-name" className="label-swiss">Full Name</label>
-                        <input
+                        <input aria-label="Full Name"
                           id="contact-name"
                           type="text"
                           required
@@ -113,7 +113,7 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <label htmlFor="contact-email" className="label-swiss">Work Email</label>
-                        <input
+                        <input aria-label="Work Email"
                           id="contact-email"
                           type="email"
                           required
@@ -127,7 +127,7 @@ export default function ContactPage() {
 
                     <div>
                       <label htmlFor="contact-company" className="label-swiss">Company</label>
-                      <input
+                      <input aria-label="Company"
                         id="contact-company"
                         type="text"
                         required
@@ -140,7 +140,7 @@ export default function ContactPage() {
 
                     <div>
                       <label htmlFor="contact-message" className="label-swiss">How can we help?</label>
-                      <textarea
+                      <textarea aria-label="How can we help?"
                         id="contact-message"
                         rows={4}
                         required

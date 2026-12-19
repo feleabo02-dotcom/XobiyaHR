@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
 import { 
   Users, 
@@ -34,6 +35,7 @@ interface DashboardStats {
 export default function Dashboard() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     api.getDashboardStats()
@@ -57,10 +59,6 @@ export default function Dashboard() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">Enterprise Dashboard</h1>
           <p className="text-slate-500 mt-1">Global Human Capital metrics with ERP integration status.</p>
-        </div>
-        <div className="flex bg-white rounded-md border border-slate-200 p-1 shadow-sm shrink-0 self-start">
-           <button className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest bg-slate-900 text-white rounded">Real-time</button>
-           <button className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:text-slate-900">Historical</button>
         </div>
       </div>
 
@@ -112,7 +110,7 @@ export default function Dashboard() {
               </div>
             ))}
           </div>
-          <button className="btn-secondary w-full mt-8 text-[10px] uppercase font-bold tracking-widest">
+          <button onClick={() => navigate('/absences')} className="btn-secondary w-full mt-8 text-[10px] uppercase font-bold tracking-widest">
             View All Requests
           </button>
         </div>
@@ -141,14 +139,10 @@ function StatCard({ label, value, icon: Icon, trend, meta, critical, accent }: {
          </div>
       </div>
       
-      {critical ? (
+      {critical && (
         <div className="flex items-center gap-2 mt-4 px-2 py-1 bg-amber-50 rounded">
            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
            <span className="text-[9px] font-bold text-amber-700 uppercase tracking-widest">Action Required</span>
-        </div>
-      ) : (
-        <div className="w-full bg-slate-100 h-1 rounded-full mt-6 overflow-hidden">
-           <div className="bg-blue-600 h-full w-[84%]"></div>
         </div>
       )}
     </div>

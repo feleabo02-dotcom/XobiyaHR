@@ -99,7 +99,7 @@ export default function Positions() {
              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" size={16} />
              <input 
                type="text" 
-               placeholder="Search by position title or cost center..." 
+               aria-label="Search positions" placeholder="Search by position title or cost center..." 
                className="input-swiss pl-10"
                value={searchTerm}
                onChange={e => setSearchTerm(e.target.value)}
@@ -164,7 +164,7 @@ export default function Positions() {
           <div className="bg-white w-full max-w-xl border border-neutral-200 rounded-lg">
             <div className="p-6 border-b border-neutral-100 flex items-center justify-between">
               <h3 className="text-lg font-bold">Create Position</h3>
-              <button onClick={() => setShowAddModal(false)} className="text-neutral-400 hover:text-neutral-900">
+              <button onClick={() => setShowAddModal(false)} aria-label="Close create position modal" className="text-neutral-400 hover:text-neutral-900">
                 <Plus className="rotate-45" size={24} />
               </button>
             </div>
@@ -172,31 +172,31 @@ export default function Positions() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="col-span-2">
                   <label className="label-swiss">Position Title</label>
-                  <input name="title" required className="input-swiss" placeholder="Senior Software Engineer" />
+                  <input aria-label="Position Title" name="title" required className="input-swiss" placeholder="Senior Software Engineer" />
                 </div>
                 <div>
                   <label className="label-swiss">Grade Code</label>
-                  <input name="gradeCode" className="input-swiss" placeholder="L5" />
+                  <input aria-label="Grade Code" name="gradeCode" className="input-swiss" placeholder="L5" />
                 </div>
                 <div>
                   <label className="label-swiss">Cost Center ID</label>
-                  <input name="costCenterId" required className="input-swiss" placeholder="TECH-001" />
+                  <input aria-label="Cost Center ID" name="costCenterId" required className="input-swiss" placeholder="TECH-001" />
                 </div>
                 <div>
                   <label className="label-swiss">Department</label>
-                  <input name="department" className="input-swiss" placeholder="Engineering" />
+                  <input aria-label="Department" name="department" className="input-swiss" placeholder="Engineering" />
                 </div>
                 <div>
                   <label className="label-swiss">Location</label>
-                  <input name="location" className="input-swiss" placeholder="London / Remote" />
+                  <input aria-label="Location" name="location" className="input-swiss" placeholder="London / Remote" />
                 </div>
                 <div>
                   <label className="label-swiss">FTE</label>
-                  <input name="fte" type="number" step="0.1" min="0" max="1" className="input-swiss" placeholder="1.0" />
+                  <input aria-label="FTE" name="fte" type="number" step="0.1" min="0" max="1" className="input-swiss" placeholder="1.0" />
                 </div>
                 <div>
                   <label className="label-swiss">Status</label>
-                  <select name="status" className="input-swiss">
+                  <select aria-label="Status" name="status" className="input-swiss">
                     <option value="vacant">Vacant</option>
                     <option value="filled">Filled</option>
                     <option value="frozen">Frozen</option>
@@ -204,7 +204,7 @@ export default function Positions() {
                 </div>
                 <div className="col-span-2">
                   <label className="label-swiss">Description</label>
-                  <textarea name="description" className="input-swiss min-h-[60px]" placeholder="Role description..." />
+                  <textarea aria-label="Description" name="description" className="input-swiss min-h-[60px]" placeholder="Role description..." />
                 </div>
               </div>
               <div className="flex justify-end gap-3 pt-4 border-t border-neutral-100">

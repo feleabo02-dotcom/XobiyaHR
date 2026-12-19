@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { api } from '../lib/api';
 import { formatDate, cn } from '../lib/utils';
-import { Plus, Search, UserPlus, Calendar } from 'lucide-react';
+import { Plus, Search } from 'lucide-react';
 import { motion } from 'motion/react';
 
 interface Assignment {
@@ -27,6 +27,7 @@ interface Worker {
 interface Position {
   id: string;
   title: string;
+  status?: string;
 }
 
 export default function Assignments() {
@@ -114,7 +115,7 @@ export default function Assignments() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" size={16} />
             <input 
               type="text" 
-              placeholder="Search by worker, position, or department..." 
+              aria-label="Search assignments" placeholder="Search by worker, position, or department..." 
               className="input-swiss pl-10"
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
@@ -178,14 +179,14 @@ export default function Assignments() {
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white w-full max-w-lg border border-neutral-200">
             <div className="p-6 border-b border-neutral-100 flex items-center justify-between">
               <h3 className="text-lg font-bold">Create Assignment</h3>
-              <button onClick={() => setShowModal(false)} className="text-neutral-400 hover:text-neutral-900">
+              <button onClick={() => setShowModal(false)} aria-label="Close create assignment modal" className="text-neutral-400 hover:text-neutral-900">
                 <Plus className="rotate-45" size={24} />
               </button>
             </div>
             <form onSubmit={createAssignment} className="p-6 space-y-4">
               <div>
                 <label className="label-swiss">Worker</label>
-                <select name="workerId" className="input-swiss" required>
+                <select aria-label="Worker" name="workerId" className="input-swiss" required>
                   <option value="">Select worker...</option>
                   {workers.map(w => (
                     <option key={w.id} value={w.id}>{w.firstName} {w.lastName}</option>
@@ -194,7 +195,7 @@ export default function Assignments() {
               </div>
               <div>
                 <label className="label-swiss">Position</label>
-                <select name="positionId" className="input-swiss" required>
+                <select aria-label="Position" name="positionId" className="input-swiss" required>
                   <option value="">Select position...</option>
                   {positions.filter(p => p.status !== 'frozen').map(p => (
                     <option key={p.id} value={p.id}>{p.title}</option>
@@ -203,7 +204,7 @@ export default function Assignments() {
               </div>
               <div>
                 <label className="label-swiss">Start Date</label>
-                <input type="date" name="startDate" className="input-swiss" required />
+                <input aria-label="Start Date" type="date" name="startDate" className="input-swiss" required />
               </div>
               <div className="flex justify-end gap-3 pt-4 border-t border-neutral-100">
                 <button type="button" onClick={() => setShowModal(false)} className="btn-secondary">Cancel</button>

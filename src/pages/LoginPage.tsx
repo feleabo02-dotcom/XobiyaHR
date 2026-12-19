@@ -63,10 +63,12 @@ export default function LoginPage() {
         <form onSubmit={handleSubmit} className="mt-8 space-y-4 text-left">
           {isRegister && (
             <div>
-              <label className="label-swiss">Full Name</label>
-              <input
+              <label htmlFor="register-name" className="label-swiss">Full Name</label>
+              <input aria-label="Full Name"
+                id="register-name"
                 type="text"
                 required
+                autoComplete="name"
                 className="input-swiss"
                 placeholder="John Doe"
                 value={displayName}
@@ -75,21 +77,25 @@ export default function LoginPage() {
             </div>
           )}
           <div>
-            <label className="label-swiss">Email</label>
-            <input
+            <label htmlFor="login-email" className="label-swiss">Email</label>
+            <input aria-label="Email"
+              id="login-email"
               type="email"
               required
+              autoComplete="email"
               className="input-swiss"
-              placeholder="admin@xobiya.com"
+              placeholder="you@company.com"
               value={email}
               onChange={e => setEmail(e.target.value)}
             />
           </div>
           <div>
-            <label className="label-swiss">Password</label>
-            <input
+            <label htmlFor="login-password" className="label-swiss">Password</label>
+            <input aria-label="Password"
+              id="login-password"
               type="password"
               required
+              autoComplete={isRegister ? 'new-password' : 'current-password'}
               className="input-swiss"
               placeholder="Enter password"
               value={password}
@@ -98,7 +104,7 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <p className="text-red-600 text-xs font-bold uppercase tracking-wider">{error}</p>
+            <p role="alert" aria-live="polite" className="text-red-600 text-xs font-bold uppercase tracking-wider">{error}</p>
           )}
 
           <button
@@ -109,14 +115,14 @@ export default function LoginPage() {
             {busy ? 'Processing...' : isRegister ? 'Create Account' : 'Sign in'}
           </button>
 
-          {!isRegister && (
+          {!isRegister && import.meta.env.DEV && (
             <button
               type="button"
               disabled={busy}
               onClick={handleBypassLogin}
               className="btn-secondary w-full flex items-center justify-center gap-2"
             >
-              Bypass Login (Autofill Demo)
+              Development demo login only
             </button>
           )}
         </form>
