@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: xobija-erp-postgres
+    environment:
+      POSTGRES_DB: xobiya_erp
+      POSTGRES_USER: xobiya
+      POSTGRES_PASSWORD: xobiya123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U xobiya -d xobiya_erp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI Backend
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: backend.Dockerfile
+    container_name: xobija-erp-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://xobiya:xobiya123@postgres:5432/xobiya_erp
+      SECRET_KEY: ${SECRET_KEY:-xobiya-erp-secret-key-change-in-production}
+      DEBUG: ${DEBUG:-false}
+      PORT: ${PORT:-8000}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+
+  # Frontend (React + TypeScript + Tailwind)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: frontend.Dockerfile
+    container_name: xobija-erp-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      VITE_API_URL: http://localhost:8000/api
+    ports:
+      - "3000:3000"
+
+volumes:
+  postgres_data:
