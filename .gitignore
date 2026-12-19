@@ -1,11 +1,48 @@
+# Dependencies
 node_modules/
+vendor/
+
+# Build outputs
 build/
 dist/
+*.tsbuildinfo
+.vite/
+
+# Testing & coverage
 coverage/
-.DS_Store
-*.log
+
+# Environment variables
 .env
+.env.*
 !.env.example
+backend/.env
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Uploads & runtime data
+uploads/
+backend/uploads/
+*.sqlite
+*.db
+
+# Python (if using backend scripts)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE, OS & Agent tooling
+.vscode/
+.idea/
+.agents/
+.opencode/
+.DS_Store
+Thumbs.db
 
 # Firebase config (contains hardcoded API keys)
 firebase-applet-config.json
