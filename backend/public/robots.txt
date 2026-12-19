@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /workers
+Disallow: /positions
+Disallow: /absences
+Disallow: /assignments
+Disallow: /requisitions
+Disallow: /procurement
+Disallow: /sales
+
+Sitemap: https://xobiyaerp.com/sitemap.xml
