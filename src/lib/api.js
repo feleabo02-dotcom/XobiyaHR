@@ -1,4 +1,10 @@
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+const configuredApiUrl = import.meta.env.VITE_API_URL;
+
+if (import.meta.env.PROD && (!configuredApiUrl || !configuredApiUrl.startsWith('https://'))) {
+  console.error('[xobiya] VITE_API_URL must be an https:// URL in production. Falling back to localhost is disabled by policy.');
+}
+
+const API_BASE = configuredApiUrl || 'http://localhost:4000/api';
 
 function getToken() {
   return localStorage.getItem('xobiya_token');
@@ -7,6 +13,19 @@ function getToken() {
 export function setToken(token) {
   if (token) localStorage.setItem('xobiya_token', token);
   else localStorage.removeItem('xobiya_token');
+}
+
+// Feature modules call generic endpoints with a leading "/api", while API_BASE
+// already ends in "/api". Strip the duplicate prefix so paths are correct.
+function normalizePath(path) {
+  if (path.startsWith('/api/')) return path.slice(4);
+  if (path === '/api') return '/';
+  return path;
+}
+
+// Simple hook-style accessor so feature modules can share the same client.
+export function useApi() {
+  return { api };
 }
 
 async function request(path, options = {}) {
@@ -126,4 +145,60 @@ export const api = {
   getInvoices: () => request('/sales/invoices'),
   payInvoice: (id, method) => request(`/sales/invoices/${id}/pay`, { method: 'POST', body: JSON.stringify({ method }) }),
   cancelInvoice: (id) => request(`/sales/invoices/${id}/cancel`, { method: 'POST' }),
+
+  // Accounting module APIs
+  getAccounts: (params) => request(`/accounts${params ? '?' + new URLSearchParams(params).toString() : ''}`),
+  getAccount: (id) => request(`/accounts/${id}`),
+  createAccount: (data) => request('/accounts', { method: 'POST', body: JSON.stringify(data) }),
+  updateAccount: (id, data) => request(`/accounts/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteAccount: (id) => request(`/accounts/${id}`, { method: 'DELETE' }),
+
+  getJournals: (params) => request(`/journals${params ? '?' + new URLSearchParams(params).toString() : ''}`),
+  getJournal: (id) => request(`/journals/${id}`),
+  createJournal: (data) => request('/journals', { method: 'POST', body: JSON.stringify(data) }),
+  updateJournal: (id, data) => request(`/journals/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteJournal: (id) => request(`/journals/${id}`, { method: 'DELETE' }),
+
+  getTaxes: (params) => request(`/taxes${params ? '?' + new URLSearchParams(params).toString() : ''}`),
+  getTax: (id) => request(`/taxes/${id}`),
+  createTax: (data) => request('/taxes', { method: 'POST', body: JSON.stringify(data) }),
+  updateTax: (id, data) => request(`/taxes/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteTax: (id) => request(`/taxes/${id}`, { method: 'DELETE' }),
+
+  getPaymentTerms: (params) => request(`/payment-terms${params ? '?' + new URLSearchParams(params).toString() : ''}`),
+  getPaymentTerm: (id) => request(`/payment-terms/${id}`),
+  createPaymentTerm: (data) => request('/payment-terms', { method: 'POST', body: JSON.stringify(data) }),
+  updatePaymentTerm: (id, data) => request(`/payment-terms/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deletePaymentTerm: (id) => request(`/payment-terms/${id}`, { method: 'DELETE' }),
+
+  getCurrencyRates: (params) => request(`/currency-rates${params ? '?' + new URLSearchParams(params).toString() : ''}`),
+  getCurrencyRate: (id) => request(`/currency-rates/${id}`),
+  createCurrencyRate: (data) => request('/currency-rates', { method: 'POST', body: JSON.stringify(data) }),
+  updateCurrencyRate: (id, data) => request(`/currency-rates/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteCurrencyRate: (id) => request(`/currency-rates/${id}`, { method: 'DELETE' }),
+
+  // Generic helpers used by feature modules such as CRM.
+  get: (path, params) => {
+    const query = params && Object.keys(params).length
+      ? '?' + new URLSearchParams(
+          Object.entries(params)
+            .filter(([, value]) => value !== undefined && value !== null && value !== '')
+            .map(([key, value]) => [key, String(value)])
+        ).toString()
+      : '';
+    return request(normalizePath(path) + query);
+  },
+  post: (path, body) => request(normalizePath(path), {
+    method: 'POST',
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  }),
+  put: (path, body) => request(normalizePath(path), {
+    method: 'PUT',
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  }),
+  patch: (path, body) => request(normalizePath(path), {
+    method: 'PATCH',
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  }),
+  delete: (path) => request(normalizePath(path), { method: 'DELETE' }),
 };

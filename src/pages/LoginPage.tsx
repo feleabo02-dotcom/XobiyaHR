@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext';
 import { Target } from 'lucide-react';
 
 export default function LoginPage() {
   const { login, register } = useAuth();
+  const navigate = useNavigate();
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -21,6 +23,25 @@ export default function LoginPage() {
       } else {
         await login(email, password);
       }
+      navigate('/dashboard');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Authentication failed');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleBypassLogin = async () => {
+    const demoEmail = 'admin@xobiya.com';
+    const demoPassword = 'admin123';
+    setIsRegister(false);
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    setError('');
+    setBusy(true);
+    try {
+      await login(demoEmail, demoPassword);
+      navigate('/dashboard');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed');
     } finally {
@@ -36,16 +57,18 @@ export default function LoginPage() {
             <Target size={32} />
           </div>
         </div>
-        <h1 className="text-4xl font-bold tracking-tight text-neutral-900 font-sans">xobiya HR</h1>
-        <p className="text-neutral-500 font-sans">Enterprise Resource Planning & Human Capital Management</p>
+        <h1 className="text-4xl font-bold tracking-tight text-neutral-900 font-sans">XobiyaERP</h1>
+        <p className="text-neutral-500 font-sans">Sign in to your workspace</p>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4 text-left">
           {isRegister && (
             <div>
-              <label className="label-swiss">Full Name</label>
-              <input
+              <label htmlFor="register-name" className="label-swiss">Full Name</label>
+              <input aria-label="Full Name"
+                id="register-name"
                 type="text"
                 required
+                autoComplete="name"
                 className="input-swiss"
                 placeholder="John Doe"
                 value={displayName}
@@ -54,21 +77,25 @@ export default function LoginPage() {
             </div>
           )}
           <div>
-            <label className="label-swiss">Email</label>
-            <input
+            <label htmlFor="login-email" className="label-swiss">Email</label>
+            <input aria-label="Email"
+              id="login-email"
               type="email"
               required
+              autoComplete="email"
               className="input-swiss"
-              placeholder="admin@xobiya.com"
+              placeholder="you@company.com"
               value={email}
               onChange={e => setEmail(e.target.value)}
             />
           </div>
           <div>
-            <label className="label-swiss">Password</label>
-            <input
+            <label htmlFor="login-password" className="label-swiss">Password</label>
+            <input aria-label="Password"
+              id="login-password"
               type="password"
               required
+              autoComplete={isRegister ? 'new-password' : 'current-password'}
               className="input-swiss"
               placeholder="Enter password"
               value={password}
@@ -77,7 +104,7 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <p className="text-red-600 text-xs font-bold uppercase tracking-wider">{error}</p>
+            <p role="alert" aria-live="polite" className="text-red-600 text-xs font-bold uppercase tracking-wider">{error}</p>
           )}
 
           <button
@@ -87,6 +114,17 @@ export default function LoginPage() {
           >
             {busy ? 'Processing...' : isRegister ? 'Create Account' : 'Sign in'}
           </button>
+
+          {!isRegister && import.meta.env.DEV && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={handleBypassLogin}
+              className="btn-secondary w-full flex items-center justify-center gap-2"
+            >
+              Development demo login only
+            </button>
+          )}
         </form>
 
         <button

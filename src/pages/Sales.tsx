@@ -301,14 +301,14 @@ export default function Sales() {
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="bg-white w-full max-w-lg border border-neutral-200">
             <div className="p-6 border-b border-neutral-100 flex items-center justify-between">
               <h3 className="text-lg font-bold">New Sales Order</h3>
-              <button onClick={() => setShowOrderModal(false)} className="text-neutral-400 hover:text-neutral-900">
+              <button onClick={() => setShowOrderModal(false)} aria-label="Close sales order modal" className="text-neutral-400 hover:text-neutral-900">
                 <Plus className="rotate-45" size={24} />
               </button>
             </div>
             <form onSubmit={createOrder} className="p-6 space-y-4">
               <div>
                 <label className="label-swiss">Customer</label>
-                <select name="customerId" className="input-swiss" required>
+                <select aria-label="Customer" name="customerId" className="input-swiss" required>
                   <option value="">Select customer...</option>
                   {customers.map((customer) => (
                     <option key={customer.id} value={customer.id}>{customer.name}</option>
@@ -317,11 +317,11 @@ export default function Sales() {
               </div>
               <div>
                 <label className="label-swiss">Currency</label>
-                <input name="currency" className="input-swiss" placeholder="USD" />
+                <input aria-label="Currency" name="currency" className="input-swiss" placeholder="USD" />
               </div>
               <div>
                 <label className="label-swiss">Product</label>
-                <select name="productId" className="input-swiss" required>
+                <select aria-label="Product" name="productId" className="input-swiss" required>
                   <option value="">Select product...</option>
                   {products.map((product) => (
                     <option key={product.id} value={product.id}>{product.name}</option>
@@ -331,11 +331,11 @@ export default function Sales() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="label-swiss">Quantity</label>
-                  <input name="quantity" type="number" min="1" step="1" className="input-swiss" placeholder="1" required />
+                  <input aria-label="Quantity" name="quantity" type="number" min="1" step="1" className="input-swiss" placeholder="1" required />
                 </div>
                 <div>
                   <label className="label-swiss">Unit Price</label>
-                  <input name="unitPrice" type="number" min="0" step="0.01" className="input-swiss" placeholder="0.00" required />
+                  <input aria-label="Unit Price" name="unitPrice" type="number" min="0" step="0.01" className="input-swiss" placeholder="0.00" required />
                 </div>
               </div>
               <div className="flex justify-end gap-3 pt-4 border-t border-neutral-100">

@@ -8,7 +8,6 @@ import {
   UserPlus,
   CheckSquare,
   Square,
-  UserX,
 } from 'lucide-react';
 
 import { motion, AnimatePresence } from 'motion/react';
@@ -152,8 +151,9 @@ export default function Workers() {
                   </button>
                 ))}
               </div>
-              <button 
+              <button
                 onClick={() => setSelectedWorkers(new Set())}
+                aria-label="Clear selected workers"
                 className="p-2 text-slate-400 hover:text-slate-900 transition-colors"
               >
                 <Plus className="rotate-45" size={18} />
@@ -169,7 +169,7 @@ export default function Workers() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
             <input 
               type="text" 
-              placeholder="Search by name, email, or role..." 
+              aria-label="Search workers" placeholder="Search by name, email, or role..." 
               className="input-swiss pl-10"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -185,7 +185,7 @@ export default function Workers() {
             <thead>
               <tr>
                 <th className="w-12 text-center">
-                  <button onClick={toggleSelectAll} className="text-slate-400 hover:text-blue-600 transition-colors">
+                  <button onClick={toggleSelectAll} aria-label={selectedWorkers.size === filteredWorkers.length && filteredWorkers.length > 0 ? 'Deselect all workers' : 'Select all workers'} className="text-slate-400 hover:text-blue-600 transition-colors">
                     {selectedWorkers.size === filteredWorkers.length && filteredWorkers.length > 0 
                       ? <CheckSquare size={18} className="text-blue-600" /> 
                       : <Square size={18} />
@@ -257,11 +257,9 @@ export default function Workers() {
                     </p>
                   </td>
                   <td className="text-right px-8">
-                    <div className="flex items-center justify-end gap-2">
-                       <span className="flex items-center gap-1.5 text-emerald-600 font-bold text-[10px] uppercase tracking-tighter">
-                          <div className="w-1.5 h-1.5 rounded-full bg-emerald-500"></div> Synced
-                       </span>
-                    </div>
+                    <span className="text-[10px] font-bold uppercase tracking-tighter text-slate-600 dark:text-slate-300">
+                      {worker.status || '—'}
+                    </span>
                   </td>
                 </tr>
               ))}
@@ -285,7 +283,7 @@ export default function Workers() {
           >
             <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <h3 className="text-lg font-bold tracking-tight text-slate-900">Provision New Worker Identity</h3>
-              <button onClick={() => setShowAddModal(false)} className="text-slate-400 hover:text-slate-900">
+              <button onClick={() => setShowAddModal(false)} aria-label="Close add worker modal" className="text-slate-400 hover:text-slate-900">
                 <Plus className="rotate-45" size={24} />
               </button>
             </div>
@@ -293,21 +291,21 @@ export default function Workers() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="label-swiss">First Name</label>
-                  <input name="firstName" required className="input-swiss" placeholder="John" />
+                  <input aria-label="First Name" name="firstName" required className="input-swiss" placeholder="John" />
                 </div>
                 <div>
                   <label className="label-swiss">Last Name</label>
-                  <input name="lastName" required className="input-swiss" placeholder="Doe" />
+                  <input aria-label="Last Name" name="lastName" required className="input-swiss" placeholder="Doe" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                  <div>
                   <label className="label-swiss">Corporate Email</label>
-                  <input name="email" type="email" required className="input-swiss" placeholder="j.doe@nexus.inc" />
+                  <input aria-label="Corporate Email" name="email" type="email" required className="input-swiss" placeholder="j.doe@nexus.inc" />
                 </div>
                 <div>
                   <label className="label-swiss">Worker Type</label>
-                  <select name="workerType" className="input-swiss">
+                  <select aria-label="Worker Type" name="workerType" className="input-swiss">
                     <option value="employee">Full-time Employee</option>
                     <option value="contractor">Contractor</option>
                     <option value="intern">Intern</option>
@@ -318,16 +316,16 @@ export default function Workers() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="label-swiss">Department</label>
-                  <input name="department" className="input-swiss" placeholder="Engineering" />
+                  <input aria-label="Department" name="department" className="input-swiss" placeholder="Engineering" />
                 </div>
                 <div>
                   <label className="label-swiss">Job Title</label>
-                  <input name="jobTitle" className="input-swiss" placeholder="Software Architect" />
+                  <input aria-label="Job Title" name="jobTitle" className="input-swiss" placeholder="Software Architect" />
                 </div>
               </div>
               <div>
                 <label className="label-swiss">Hire Date</label>
-                <input name="hireDate" type="date" className="input-swiss" />
+                <input aria-label="Hire Date" name="hireDate" type="date" className="input-swiss" />
               </div>
               
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
